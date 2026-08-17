@@ -3,7 +3,27 @@ import subprocess
 from datetime import datetime
 from urllib.parse import quote
 
-from voice.assistant import speak, listen
+from flask import Flask, request, jsonify, send_from_directory
+
+from voice.assistant import speak
+
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
+FRONTEND_FOLDER = "fronted_jarvis_ui"
+
+
+# ============================================================
+# FLASK APP
+# ============================================================
+
+app = Flask(
+    __name__,
+    static_folder=FRONTEND_FOLDER,
+    static_url_path=""
+)
 
 
 # ============================================================
@@ -25,11 +45,11 @@ def calculate_expression(command):
     for word in words_to_remove:
         expression = expression.replace(word, "")
 
+    expression = expression.replace("multiplied by", "*")
+    expression = expression.replace("divided by", "/")
     expression = expression.replace("plus", "+")
     expression = expression.replace("minus", "-")
     expression = expression.replace("times", "*")
-    expression = expression.replace("multiplied by", "*")
-    expression = expression.replace("divided by", "/")
 
     try:
 
@@ -44,7 +64,7 @@ def calculate_expression(command):
             {}
         )
 
-    except:
+    except Exception:
 
         return None
 
@@ -57,9 +77,8 @@ def handle_command(command):
 
     command = command.lower().strip()
 
-
     # ========================================================
-    # JARVIS IDENTITY
+    # IDENTITY
     # ========================================================
 
     if (
@@ -67,15 +86,18 @@ def handle_command(command):
         or "what are you" in command
     ):
 
-        speak(
+        response = (
             "I am JARVIS, Akib's personal AI desktop assistant. "
-            "I can help Akib control his computer, open applications, "
+            "I can help control the computer, open applications, "
             "search the web, calculate things, and perform useful tasks."
         )
 
+        speak(response)
+        return response
+
 
     # ========================================================
-    # WHO IS AKIB
+    # AKIB
     # ========================================================
 
     elif (
@@ -85,12 +107,14 @@ def handle_command(command):
         or "about akib" in command
     ):
 
-        speak(
+        response = (
             "Akib Hasan is a Software Engineering student. "
             "He is interested in software development, web development, "
-            "artificial intelligence, and machine learning. "
-            "I am his personal desktop assistant."
+            "artificial intelligence, and machine learning."
         )
+
+        speak(response)
+        return response
 
 
     # ========================================================
@@ -102,9 +126,12 @@ def handle_command(command):
         or "who made you" in command
     ):
 
-        speak(
+        response = (
             "I was created as a personal JARVIS project by Akib Hasan."
         )
+
+        speak(response)
+        return response
 
 
     # ========================================================
@@ -117,37 +144,42 @@ def handle_command(command):
         or "hello jarvis" in command
     ):
 
-        speak(
-            "Hello, Akib. JARVIS is online and ready."
-        )
+        response = "Hello, Akib. JARVIS is online and ready."
+
+        speak(response)
+        return response
 
 
     elif "good morning" in command:
 
-        speak(
-            "Good morning, Akib. JARVIS is online and ready."
-        )
+        response = "Good morning, Akib. JARVIS is online and ready."
+
+        speak(response)
+        return response
 
 
     elif "good afternoon" in command:
 
-        speak(
-            "Good afternoon, Akib. How can I help you?"
-        )
+        response = "Good afternoon, Akib. How can I help you?"
+
+        speak(response)
+        return response
 
 
     elif "good evening" in command:
 
-        speak(
-            "Good evening, Akib. JARVIS is ready."
-        )
+        response = "Good evening, Akib. JARVIS is ready."
+
+        speak(response)
+        return response
 
 
     elif "good night" in command:
 
-        speak(
-            "Good night, Akib. Have a good rest."
-        )
+        response = "Good night, Akib. Have a good rest."
+
+        speak(response)
+        return response
 
 
     # ========================================================
@@ -161,9 +193,10 @@ def handle_command(command):
         or "thanks jarvis" in command
     ):
 
-        speak(
-            "You're welcome, Akib."
-        )
+        response = "You're welcome, Akib."
+
+        speak(response)
+        return response
 
 
     # ========================================================
@@ -172,20 +205,26 @@ def handle_command(command):
 
     elif "how are you" in command:
 
-        speak(
+        response = (
             "I'm functioning normally and ready to assist you, Akib."
         )
 
+        speak(response)
+        return response
+
 
     # ========================================================
-    # ARE YOU READY
+    # READY
     # ========================================================
 
     elif "are you ready" in command:
 
-        speak(
+        response = (
             "Always ready, Akib. What would you like me to do?"
         )
+
+        speak(response)
+        return response
 
 
     # ========================================================
@@ -194,14 +233,16 @@ def handle_command(command):
 
     elif "open chrome" in command:
 
-        speak(
-            "Opening Chrome."
-        )
+        response = "Opening Chrome."
+
+        speak(response)
 
         subprocess.Popen(
             "start chrome",
             shell=True
         )
+
+        return response
 
 
     # ========================================================
@@ -210,13 +251,15 @@ def handle_command(command):
 
     elif "open notepad" in command:
 
-        speak(
-            "Opening Notepad."
-        )
+        response = "Opening Notepad."
+
+        speak(response)
 
         subprocess.Popen(
             "notepad.exe"
         )
+
+        return response
 
 
     # ========================================================
@@ -225,13 +268,15 @@ def handle_command(command):
 
     elif "open calculator" in command:
 
-        speak(
-            "Opening Calculator."
-        )
+        response = "Opening Calculator."
+
+        speak(response)
 
         subprocess.Popen(
             "calc.exe"
         )
+
+        return response
 
 
     # ========================================================
@@ -244,18 +289,20 @@ def handle_command(command):
         or "open code" in command
     ):
 
-        speak(
-            "Opening Visual Studio Code."
-        )
+        response = "Opening Visual Studio Code."
+
+        speak(response)
 
         subprocess.Popen(
             "code",
             shell=True
         )
 
+        return response
+
 
     # ========================================================
-    # OPEN FILE EXPLORER
+    # FILE EXPLORER
     # ========================================================
 
     elif (
@@ -263,89 +310,101 @@ def handle_command(command):
         or "open explorer" in command
     ):
 
-        speak(
-            "Opening File Explorer."
-        )
+        response = "Opening File Explorer."
+
+        speak(response)
 
         subprocess.Popen(
             "explorer.exe"
         )
 
+        return response
+
 
     # ========================================================
-    # OPEN SETTINGS
+    # SETTINGS
     # ========================================================
 
     elif "open settings" in command:
 
-        speak(
-            "Opening Windows Settings."
-        )
+        response = "Opening Windows Settings."
+
+        speak(response)
 
         subprocess.Popen(
             "start ms-settings:",
             shell=True
         )
 
+        return response
+
 
     # ========================================================
-    # OPEN GOOGLE
+    # GOOGLE
     # ========================================================
 
     elif "open google" in command:
 
-        speak(
-            "Opening Google."
-        )
+        response = "Opening Google."
+
+        speak(response)
 
         webbrowser.open(
             "https://www.google.com"
         )
 
+        return response
+
 
     # ========================================================
-    # OPEN YOUTUBE
+    # YOUTUBE
     # ========================================================
 
     elif "open youtube" in command:
 
-        speak(
-            "Opening YouTube."
-        )
+        response = "Opening YouTube."
+
+        speak(response)
 
         webbrowser.open(
             "https://www.youtube.com"
         )
 
+        return response
+
 
     # ========================================================
-    # OPEN GITHUB
+    # GITHUB
     # ========================================================
 
     elif "open github" in command:
 
-        speak(
-            "Opening GitHub."
-        )
+        response = "Opening GitHub."
+
+        speak(response)
 
         webbrowser.open(
             "https://github.com"
         )
 
+        return response
+
 
     # ========================================================
-    # OPEN PORTFOLIO
+    # PORTFOLIO
     # ========================================================
 
     elif "open portfolio" in command:
 
-        speak(
-            "Opening your portfolio."
-        )
+        response = "Opening your portfolio."
+
+        speak(response)
 
         webbrowser.open(
             "https://akib-portfolio-coral.vercel.app/"
         )
+
+        return response
 
 
     # ========================================================
@@ -361,9 +420,11 @@ def handle_command(command):
 
         if search_query:
 
-            speak(
+            response = (
                 f"Searching YouTube for {search_query}."
             )
+
+            speak(response)
 
             url = (
                 "https://www.youtube.com/results?search_query="
@@ -372,11 +433,15 @@ def handle_command(command):
 
             webbrowser.open(url)
 
+            return response
+
         else:
 
-            speak(
-                "What should I search for?"
-            )
+            response = "What should I search for?"
+
+            speak(response)
+
+            return response
 
 
     # ========================================================
@@ -402,9 +467,9 @@ def handle_command(command):
 
         if song:
 
-            speak(
-                f"Searching YouTube for {song}."
-            )
+            response = f"Searching YouTube for {song}."
+
+            speak(response)
 
             url = (
                 "https://www.youtube.com/results?search_query="
@@ -413,11 +478,15 @@ def handle_command(command):
 
             webbrowser.open(url)
 
+            return response
+
         else:
 
-            speak(
-                "Please tell me the song name."
-            )
+            response = "Please tell me the song name."
+
+            speak(response)
+
+            return response
 
 
     # ========================================================
@@ -433,9 +502,11 @@ def handle_command(command):
 
         if search_query:
 
-            speak(
+            response = (
                 f"Searching Google for {search_query}."
             )
+
+            speak(response)
 
             url = (
                 "https://www.google.com/search?q="
@@ -444,11 +515,15 @@ def handle_command(command):
 
             webbrowser.open(url)
 
+            return response
+
         else:
 
-            speak(
-                "What should I search for?"
-            )
+            response = "What should I search for?"
+
+            speak(response)
+
+            return response
 
 
     # ========================================================
@@ -467,15 +542,19 @@ def handle_command(command):
 
         if result is not None:
 
-            speak(
-                f"The answer is {result}."
-            )
+            response = f"The answer is {result}."
+
+            speak(response)
+
+            return response
 
         else:
 
-            speak(
-                "Sorry, I could not calculate that."
-            )
+            response = "Sorry, I could not calculate that."
+
+            speak(response)
+
+            return response
 
 
     # ========================================================
@@ -493,9 +572,13 @@ def handle_command(command):
             "%I:%M %p"
         )
 
-        speak(
+        response = (
             f"The current time is {current_time}."
         )
+
+        speak(response)
+
+        return response
 
 
     # ========================================================
@@ -513,9 +596,11 @@ def handle_command(command):
             "%B %d, %Y"
         )
 
-        speak(
-            f"Today is {current_date}."
-        )
+        response = f"Today is {current_date}."
+
+        speak(response)
+
+        return response
 
 
     # ========================================================
@@ -528,85 +613,117 @@ def handle_command(command):
         or "stop jarvis" in command
     ):
 
-        speak(
+        response = (
             "JARVIS shutting down. Goodbye, Akib."
         )
 
-        return False
+        speak(response)
+
+        return response
 
 
     # ========================================================
-    # UNKNOWN COMMAND
+    # UNKNOWN
     # ========================================================
 
     else:
 
-        speak(
+        response = (
             "I don't have a command for that yet."
         )
 
+        speak(response)
 
-    return True
+        return response
 
 
 # ============================================================
-# START JARVIS
+# HOME PAGE
 # ============================================================
 
-speak(
-    "JARVIS is online. How can I help you, Akib?"
-)
+@app.route("/")
+def home():
 
-print()
-print("=" * 60)
-print("                 JARVIS COMMAND CENTER")
-print("=" * 60)
-print("Voice : Press ENTER and speak")
-print("Text  : Type a command directly")
-print("Exit  : Type exit or say stop JARVIS")
-print("=" * 60)
-print()
+    return send_from_directory(
+        FRONTEND_FOLDER,
+        "index.html"
+    )
 
 
-running = True
+# ============================================================
+# COMMAND API
+# ============================================================
+
+@app.route("/command", methods=["POST"])
+def command_api():
+
+    data = request.get_json()
+
+    if not data:
+
+        return jsonify({
+            "success": False,
+            "response": "No data received."
+        }), 400
 
 
-while running:
+    command = data.get(
+        "command",
+        ""
+    ).strip()
+
+
+    if not command:
+
+        return jsonify({
+            "success": False,
+            "response": "Please enter a command."
+        }), 400
+
 
     print()
-    print("Press ENTER for voice command.")
-    print("Or type a command below.")
-
-    user_input = input("Command: ").strip()
+    print("WEB COMMAND:", command)
 
 
-    # ========================================================
-    # TEXT MODE
-    # ========================================================
+    try:
 
-    if user_input:
+        response = handle_command(command)
 
-        command = user_input.lower()
-
-
-    # ========================================================
-    # VOICE MODE
-    # ========================================================
-
-    else:
-
-        command = listen()
+        return jsonify({
+            "success": True,
+            "response": response
+        })
 
 
-    # ========================================================
-    # PROCESS COMMAND
-    # ========================================================
+    except Exception as error:
 
-    if command:
+        print("ERROR:", error)
 
-        print(
-            "You:",
-            command
-        )
+        return jsonify({
+            "success": False,
+            "response": "An error occurred while processing the command."
+        }), 500
 
-        running = handle_command(command)
+
+# ============================================================
+# SERVER
+# ============================================================
+
+if __name__ == "__main__":
+
+    print()
+    print("=" * 60)
+    print("                 JARVIS WEB SERVER")
+    print("=" * 60)
+    print()
+    print("Frontend folder :", FRONTEND_FOLDER)
+    print("Server URL      : http://127.0.0.1:5000")
+    print()
+    print("=" * 60)
+    print()
+
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=True
+    )

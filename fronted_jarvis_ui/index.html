@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>J.A.R.V.I.S</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="hud">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo">
+                J.A.R.V.I.S
+            </div>
+
+            <div class="online">
+                <span></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
+
+
+        <!-- MAIN -->
+        <main>
+
+            <div class="subtitle">
+                PERSONAL AI ASSISTANT
+            </div>
+
+
+            <!-- HOLOGRAPHIC ORB -->
+            <div class="orb-container">
+
+                <div class="ring ring-one"></div>
+                <div class="ring ring-two"></div>
+                <div class="ring ring-three"></div>
+
+                <div class="orb">
+
+                    <div class="latitude lat-one"></div>
+                    <div class="latitude lat-two"></div>
+                    <div class="latitude lat-three"></div>
+
+                    <div class="longitude long-one"></div>
+                    <div class="longitude long-two"></div>
+                    <div class="longitude long-three"></div>
+
+                    <div class="core"></div>
+
+                </div>
+
+                <div class="scan-line"></div>
+
+            </div>
+
+
+            <div class="orb-title">
+                JARVIS CORE
+            </div>
+
+            <div class="status" id="status">
+                READY FOR COMMAND
+            </div>
+
+
+            <!-- COMMAND BOX -->
+            <div class="command-box">
+
+                <span class="prompt">></span>
+
+                <input
+                    type="text"
+                    id="command"
+                    placeholder="Ask JARVIS something..."
+                    autocomplete="off"
+                >
+
+                <button id="executeButton">
+                    EXECUTE
+                </button>
+
+            </div>
+
+
+            <!-- SYSTEM INFORMATION -->
+            <div class="system-info">
+
+                <div>
+                    <small>AI ENGINE</small>
+                    <strong>ACTIVE</strong>
+                </div>
+
+                <div>
+                    <small>VOICE</small>
+                    <strong>READY</strong>
+                </div>
+
+                <div>
+                    <small>SYSTEM</small>
+                    <strong>ONLINE</strong>
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <footer>
+            J.A.R.V.I.S // PERSONAL DESKTOP AI
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
